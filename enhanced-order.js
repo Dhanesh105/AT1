@@ -10,6 +10,9 @@ class EnhancedOrderSystem {
       'ghee-putharekulu': { name: 'Ghee Putharekulu', price: 300, category: 'sweets', image: 'Sugar Putharekulu.png' },
       'mango-pickle': { name: 'Andhra Mango Pickle', price: 180, category: 'pickles', image: 'pickle.jpg' }
     };
+    
+    // Initialize OTP service
+    this.otpService = new OTPService();
     this.init();
   }
 
@@ -343,21 +346,25 @@ class EnhancedOrderSystem {
       // Show OTP verification modal
       this.showOTPModal(orderData);
       
-      // Generate and send OTP (simulated)
-      const otp = this.generateOTP();
-      this.currentOTP = otp;
-      this.otpExpiry = Date.now() + 5 * 60 * 1000; // 5 minutes
+      // Show loading state
+      this.showNotification('Sending OTP...', 'info');
       
-      // In a real application, you would send OTP via SMS API
-      console.log(`OTP for ${orderData.customer.phone}: ${otp}`);
-      this.showNotification(`OTP sent to ${orderData.customer.phone}`, 'success');
+      // Send OTP using the OTP service
+      const result = await this.otpService.sendOTP(orderData.customer.phone);
       
-      // Start OTP timer
-      this.startOTPTimer();
+      if (result.success) {
+        this.showNotification(result.message, 'success');
+        // Start OTP timer
+        this.startOTPTimer();
+      } else {
+        this.showNotification(result.message, 'error');
+        this.closeOTPModal();
+      }
       
     } catch (error) {
       console.error('Error starting OTP verification:', error);
-      this.showNotification('Error sending OTP. Please try again.', 'error');
+      this.showNotification('Failed to send OTP. Please try again.', 'error');
+      this.closeOTPModal();
     }
   }
 
@@ -433,7 +440,7 @@ class EnhancedOrderSystem {
     if (!timerElement) return;
 
     const updateTimer = () => {
-      const remaining = Math.max(0, this.otpExpiry - Date.now());
+      const remaining = this.otpService.getRemainingTime();
       const minutes = Math.floor(remaining / 60000);
       const seconds = Math.floor((remaining % 60000) / 1000);
       
@@ -443,7 +450,7 @@ class EnhancedOrderSystem {
         timerElement.textContent = '00:00';
         if (resendBtn) {
           resendBtn.disabled = false;
-          resendBtn.textContent = 'Resend OTP';
+          resendBtn.innerHTML = '<i class="fas fa-redo"></i> Resend OTP';
         }
         clearInterval(this.otpTimerInterval);
       }
@@ -456,45 +463,43 @@ class EnhancedOrderSystem {
   async resendOTP() {
     if (!this.pendingOrderData) return;
     
-    // Generate new OTP
-    const otp = this.generateOTP();
-    this.currentOTP = otp;
-    this.otpExpiry = Date.now() + 5 * 60 * 1000;
+    // Show loading state
+    const resendBtn = document.getElementById('resendOTPBtn');
+    if (resendBtn) {
+      resendBtn.disabled = true;
+      resendBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+    }
     
-    console.log(`New OTP for ${this.pendingOrderData.customer.phone}: ${otp}`);
-    this.showNotification('New OTP sent successfully', 'success');
+    // Send new OTP using the OTP service
+    const result = await this.otpService.sendOTP(this.pendingOrderData.customer.phone);
+    
+    if (result.success) {
+      this.showNotification('New OTP sent successfully', 'success');
+    } else {
+      this.showNotification('Failed to send new OTP. Please try again.', 'error');
+    }
     
     // Restart timer
     this.startOTPTimer();
     
-    // Disable resend button
-    const resendBtn = document.getElementById('resendOTPBtn');
+    // Reset resend button
     if (resendBtn) {
-      resendBtn.disabled = true;
+      resendBtn.innerHTML = '<i class="fas fa-redo"></i> Resend OTP';
     }
   }
 
   async verifyOTP() {
     const otpInput = document.getElementById('otpInput');
-    const otpError = document.getElementById('otpError');
     
-    if (!otpInput || !this.currentOTP || !this.pendingOrderData) return;
+    if (!otpInput || !this.pendingOrderData) return;
     
     const enteredOTP = otpInput.value.trim();
     
-    // Validate OTP
-    if (enteredOTP.length !== 6) {
-      this.showOTPError('Please enter a 6-digit OTP');
-      return;
-    }
+    // Verify OTP using the OTP service
+    const verificationResult = this.otpService.verifyOTP(enteredOTP);
     
-    if (Date.now() > this.otpExpiry) {
-      this.showOTPError('OTP has expired. Please request a new one.');
-      return;
-    }
-    
-    if (enteredOTP !== this.currentOTP) {
-      this.showOTPError('Invalid OTP. Please try again.');
+    if (!verificationResult.success) {
+      this.showOTPError(verificationResult.message);
       return;
     }
     
@@ -677,6 +682,8 @@ class EnhancedOrderSystem {
       console.log('Audio context not available for sound effects');
     }
   }
+
+
 
   animateButton(btn) {
     btn.style.transform = 'scale(0.95)';
