@@ -24,16 +24,7 @@
 Edit `otp-config.js` and replace the placeholders:
 
 ```javascript
-twilio: {
-   Account SID:"your account id"
-    authToken: 'your_auth_token_here',                    // Your actual Auth Token  
-    fromNumber: '+1234567890',                            // Your Twilio phone number
-    enabled: true,
-    url: 'https://api.twilio.com/2010-04-01/Accounts',
-    serviceName: 'Andhra Treats',
-    messageTemplate: 'Your {serviceName} verification code is: {otp}. Valid for 5 minutes. Do not share this code with anyone.',
-    priority: 1
-},
+
 ```
 
 ### Step 5: Test the Integration
