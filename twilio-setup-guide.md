@@ -25,7 +25,7 @@ Edit `otp-config.js` and replace the placeholders:
 
 ```javascript
 twilio: {
-    accountSid: 'AC1234567890abcdef1234567890abcdef',     // Your actual Account SID
+   Account SID:"your account id"
     authToken: 'your_auth_token_here',                    // Your actual Auth Token  
     fromNumber: '+1234567890',                            // Your Twilio phone number
     enabled: true,
