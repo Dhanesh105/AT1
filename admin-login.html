@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Andhra Treats</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Inline CSS to avoid conflicts */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .admin-login-body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .login-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .floating-shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .shape-1 {
+            width: 80px;
+            height: 80px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .shape-2 {
+            width: 120px;
+            height: 120px;
+            top: 60%;
+            right: 15%;
+            animation-delay: 2s;
+        }
+
+        .shape-3 {
+            width: 60px;
+            height: 60px;
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        .shape-4 {
+            width: 100px;
+            height: 100px;
+            top: 10%;
+            right: 30%;
+            animation-delay: 1s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+                opacity: 0.7;
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+                opacity: 1;
+            }
+        }
+
+        .admin-login-container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 400px;
+            padding: 20px;
+        }
+
+        .admin-login-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 40px 35px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: slideInUp 0.8s ease-out;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .login-logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 4px solid #FF9800;
+            box-shadow: 0 8px 25px rgba(255, 152, 0, 0.3);
+        }
+
+        .login-header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin: 0 0 8px 0;
+        }
+
+        .login-header h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #FF9800;
+            margin: 0 0 12px 0;
+        }
+
+        .login-header p {
+            font-size: 0.9rem;
+            color: #666;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        .login-form {
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            color: #81C784;
+            font-size: 1rem;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            background: rgba(255, 255, 255, 0.9);
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+            outline: none;
+            position: relative;
+            z-index: 2;
+            cursor: text;
+        }
+
+        .input-group input:focus {
+            border-color: #81C784;
+            box-shadow: 0 0 0 3px rgba(129, 199, 132, 0.1);
+            background: white;
+        }
+
+        .input-group input::placeholder {
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            background: none;
+            border: none;
+            color: #999;
+            cursor: pointer;
+            font-size: 0.9rem;
+            padding: 5px;
+            transition: color 0.3s ease;
+            z-index: 3;
+        }
+
+        .password-toggle:hover {
+            color: #81C784;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            color: #666;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .remember-me input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin: 0;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px 20px;
+            background: linear-gradient(135deg, #FF9800, #F57C00);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 6px 20px rgba(255, 152, 0, 0.3);
+            margin-top: 25px;
+        }
+
+        .login-btn:hover {
+            background: linear-gradient(135deg, #F57C00, #E65100);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 152, 0, 0.4);
+        }
+
+        .login-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .login-error,
+        .login-success {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            margin-top: 15px;
+        }
+
+        .login-error {
+            background: rgba(231, 76, 60, 0.1);
+            color: #e74c3c;
+            border-left: 4px solid #e74c3c;
+        }
+
+        .login-success {
+            background: rgba(39, 174, 96, 0.1);
+            color: #27ae60;
+            border-left: 4px solid #27ae60;
+        }
+
+        .login-footer {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .security-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            color: #81C784;
+            font-weight: 500;
+        }
+
+        .back-to-site {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .back-to-site a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 10px 20px;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .back-to-site a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .login-loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .loading-spinner {
+            text-align: center;
+            color: white;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid #FF9800;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .loading-spinner p {
+            font-size: 1rem;
+            font-weight: 500;
+            margin: 0;
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 480px) {
+            .admin-login-container {
+                padding: 15px;
+            }
+
+            .admin-login-card {
+                padding: 30px 25px;
+                border-radius: 16px;
+            }
+
+            .login-logo {
+                width: 70px;
+                height: 70px;
+            }
+
+            .login-header h1 {
+                font-size: 1.5rem;
+            }
+
+            .login-header h2 {
+                font-size: 1.1rem;
+            }
+
+            .input-group input {
+                padding: 12px 12px 12px 40px;
+                font-size: 0.9rem;
+            }
+
+            .input-icon {
+                left: 12px;
+                font-size: 0.9rem;
+            }
+
+            .password-toggle {
+                right: 12px;
+            }
+
+            .login-btn {
+                padding: 12px 18px;
+                font-size: 0.95rem;
+            }
+
+            .floating-shape {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body class="admin-login-body">
+    <!-- Login Container -->
+    <div class="admin-login-container">
+        <!-- Background Animation -->
+        <div class="login-background">
+            <div class="floating-shape shape-1"></div>
+            <div class="floating-shape shape-2"></div>
+            <div class="floating-shape shape-3"></div>
+            <div class="floating-shape shape-4"></div>
+        </div>
+
+        <!-- Login Card -->
+        <div class="admin-login-card">
+            <!-- Logo Section -->
+            <div class="login-header">
+                <img src="logohead.jpg" alt="Andhra Treats Logo" class="login-logo">
+                <h1>Andhra Treats</h1>
+                <h2>Admin Portal</h2>
+                <p>Please sign in to access the admin dashboard</p>
+            </div>
+
+            <!-- Login Form -->
+            <form id="adminLoginForm" class="login-form">
+                <div class="form-group">
+                    <div class="input-group">
+                        <i class="fas fa-user input-icon"></i>
+                        <input type="text" id="adminUsername" placeholder="Username" required autocomplete="username">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="input-group">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input type="password" id="adminPassword" placeholder="Password" required
+                            autocomplete="current-password">
+                        <button type="button" class="password-toggle" onclick="togglePassword()">
+                            <i class="fas fa-eye" id="passwordToggleIcon"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="remember-me">
+                        <input type="checkbox" id="rememberMe">
+                        <span class="checkmark"></span>
+                        Remember me for 30 days
+                    </label>
+                </div>
+
+                <button type="submit" class="login-btn" id="loginBtn">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span>Sign In</span>
+                </button>
+
+                <!-- Error Message -->
+                <div id="loginError" class="login-error" style="display: none;">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span id="errorMessage">Invalid username or password</span>
+                </div>
+
+                <!-- Success Message -->
+                <div id="loginSuccess" class="login-success" style="display: none;">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Login successful! Redirecting...</span>
+                </div>
+            </form>
+
+            <!-- Security Info -->
+            <div class="login-footer">
+                <div class="security-info">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Secure Admin Access</span>
+                </div>
+                <div class="login-attempts" id="loginAttempts" style="display: none;">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span id="attemptsText">Too many failed attempts. Please try again later.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Back to Website Link -->
+        <div class="back-to-site">
+            <a href="index.html">
+                <i class="fas fa-arrow-left"></i>
+                Back to Website
+            </a>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loginLoading" class="login-loading" style="display: none;">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Authenticating...</p>
+        </div>
+    </div>
+
+    <script>
+        // Admin Login JavaScript
+        class AdminAuth {
+            constructor() {
+                this.maxAttempts = 5;
+                this.lockoutTime = 15 * 60 * 1000; // 15 minutes
+                this.sessionTimeout = 8 * 60 * 60 * 1000; // 8 hours
+                this.init();
+            }
+
+            init() {
+                // Check if already logged in
+                if (this.isLoggedIn()) {
+                    window.location.href = 'admin.html';
+                    return;
+                }
+
+                // Check if account is locked
+                this.checkLockout();
+
+                // Bind form submission
+                document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.handleLogin();
+                });
+
+                // Add enter key support
+                document.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        this.handleLogin();
+                    }
+                });
+
+                // Clear any existing error messages on input
+                document.getElementById('adminUsername').addEventListener('input', () => {
+                    this.hideError();
+                });
+                document.getElementById('adminPassword').addEventListener('input', () => {
+                    this.hideError();
+                });
+            }
+
+            async handleLogin() {
+                const username = document.getElementById('adminUsername').value.trim();
+                const password = document.getElementById('adminPassword').value;
+                const rememberMe = document.getElementById('rememberMe').checked;
+
+                // Validate inputs
+                if (!username || !password) {
+                    this.showError('Please enter both username and password');
+                    return;
+                }
+
+                // Check if account is locked
+                if (this.isAccountLocked()) {
+                    this.showLockoutMessage();
+                    return;
+                }
+
+                // Show loading
+                this.showLoading();
+
+                // Simulate authentication delay
+                await new Promise(resolve => setTimeout(resolve, 1500));
+
+                // Check credentials (in production, this would be a secure API call)
+                if (this.validateCredentials(username, password)) {
+                    this.handleSuccessfulLogin(rememberMe);
+                } else {
+                    this.handleFailedLogin();
+                }
+            }
+
+            validateCredentials(username, password) {
+                // Default admin credentials (in production, use secure authentication)
+                const validCredentials = [
+                    { username: 'admin', password: 'admin123' },
+                    { username: 'andhratreats', password: 'AT@2024!' },
+                    { username: 'administrator', password: 'Admin@123' }
+                ];
+
+                return validCredentials.some(cred =>
+                    cred.username === username && cred.password === password
+                );
+            }
+
+            handleSuccessfulLogin(rememberMe) {
+                this.hideLoading();
+                this.showSuccess();
+                this.clearFailedAttempts();
+
+                // Set session
+                const sessionData = {
+                    username: document.getElementById('adminUsername').value,
+                    loginTime: Date.now(),
+                    rememberMe: rememberMe,
+                    sessionId: this.generateSessionId()
+                };
+
+                // Store session
+                if (rememberMe) {
+                    localStorage.setItem('adminSession', JSON.stringify(sessionData));
+                } else {
+                    sessionStorage.setItem('adminSession', JSON.stringify(sessionData));
+                }
+
+                // Redirect after short delay
+                setTimeout(() => {
+                    window.location.href = 'admin.html';
+                }, 1500);
+            }
+
+            handleFailedLogin() {
+                this.hideLoading();
+                this.incrementFailedAttempts();
+
+                const attempts = this.getFailedAttempts();
+                const remaining = this.maxAttempts - attempts;
+
+                if (attempts >= this.maxAttempts) {
+                    this.lockAccount();
+                    this.showLockoutMessage();
+                } else {
+                    this.showError(`Invalid credentials. ${remaining} attempts remaining.`);
+                }
+            }
+
+            isLoggedIn() {
+                const sessionData = this.getSessionData();
+                if (!sessionData) return false;
+
+                // Check if session is expired
+                const now = Date.now();
+                const loginTime = sessionData.loginTime;
+                const maxAge = sessionData.rememberMe ? 30 * 24 * 60 * 60 * 1000 : this.sessionTimeout;
+
+                if (now - loginTime > maxAge) {
+                    this.clearSession();
+                    return false;
+                }
+
+                return true;
+            }
+
+            getSessionData() {
+                let sessionData = localStorage.getItem('adminSession');
+                if (!sessionData) {
+                    sessionData = sessionStorage.getItem('adminSession');
+                }
+                return sessionData ? JSON.parse(sessionData) : null;
+            }
+
+            clearSession() {
+                localStorage.removeItem('adminSession');
+                sessionStorage.removeItem('adminSession');
+            }
+
+            generateSessionId() {
+                return Math.random().toString(36).substring(2) + Date.now().toString(36);
+            }
+
+            getFailedAttempts() {
+                const attempts = localStorage.getItem('adminFailedAttempts');
+                return attempts ? parseInt(attempts) : 0;
+            }
+
+            incrementFailedAttempts() {
+                const attempts = this.getFailedAttempts() + 1;
+                localStorage.setItem('adminFailedAttempts', attempts.toString());
+                localStorage.setItem('lastFailedAttempt', Date.now().toString());
+            }
+
+            clearFailedAttempts() {
+                localStorage.removeItem('adminFailedAttempts');
+                localStorage.removeItem('lastFailedAttempt');
+                localStorage.removeItem('accountLocked');
+            }
+
+            lockAccount() {
+                localStorage.setItem('accountLocked', Date.now().toString());
+            }
+
+            isAccountLocked() {
+                const lockedTime = localStorage.getItem('accountLocked');
+                if (!lockedTime) return false;
+
+                const now = Date.now();
+                const lockTime = parseInt(lockedTime);
+
+                if (now - lockTime > this.lockoutTime) {
+                    this.clearFailedAttempts();
+                    return false;
+                }
+
+                return true;
+            }
+
+            checkLockout() {
+                if (this.isAccountLocked()) {
+                    this.showLockoutMessage();
+                    document.getElementById('loginBtn').disabled = true;
+                }
+            }
+
+            showError(message) {
+                const errorDiv = document.getElementById('loginError');
+                const errorMessage = document.getElementById('errorMessage');
+                errorMessage.textContent = message;
+                errorDiv.style.display = 'flex';
+
+                // Hide success message
+                document.getElementById('loginSuccess').style.display = 'none';
+            }
+
+            hideError() {
+                document.getElementById('loginError').style.display = 'none';
+            }
+
+            showSuccess() {
+                document.getElementById('loginSuccess').style.display = 'flex';
+                document.getElementById('loginError').style.display = 'none';
+            }
+
+            showLockoutMessage() {
+                const lockedTime = localStorage.getItem('accountLocked');
+                const remainingTime = Math.ceil((this.lockoutTime - (Date.now() - parseInt(lockedTime))) / 60000);
+                this.showError(`Account locked due to too many failed attempts. Try again in ${remainingTime} minutes.`);
+            }
+
+            showLoading() {
+                document.getElementById('loginLoading').style.display = 'flex';
+                document.getElementById('loginBtn').disabled = true;
+            }
+
+            hideLoading() {
+                document.getElementById('loginLoading').style.display = 'none';
+                document.getElementById('loginBtn').disabled = false;
+            }
+        }
+
+        // Password toggle functionality
+        function togglePassword() {
+            const passwordInput = document.getElementById('adminPassword');
+            const toggleIcon = document.getElementById('passwordToggleIcon');
+
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            }
+        }
+
+        // Initialize authentication system
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('Admin login page loaded');
+
+            // Test input functionality
+            const usernameInput = document.getElementById('adminUsername');
+            const passwordInput = document.getElementById('adminPassword');
+            const loginBtn = document.getElementById('loginBtn');
+            const rememberMeCheckbox = document.getElementById('rememberMe');
+            const passwordToggle = document.querySelector('.password-toggle');
+
+            if (usernameInput && passwordInput) {
+                console.log('Input fields found successfully');
+
+                // Ensure inputs are clickable and focusable
+                usernameInput.style.pointerEvents = 'auto';
+                passwordInput.style.pointerEvents = 'auto';
+
+                // Add comprehensive event listeners
+                usernameInput.addEventListener('click', () => {
+                    console.log('Username field clicked');
+                    usernameInput.focus();
+                });
+
+                passwordInput.addEventListener('click', () => {
+                    console.log('Password field clicked');
+                    passwordInput.focus();
+                });
+
+                usernameInput.addEventListener('input', (e) => {
+                    console.log('Username input detected:', e.target.value);
+                });
+
+                passwordInput.addEventListener('input', (e) => {
+                    console.log('Password input detected');
+                });
+
+                usernameInput.addEventListener('focus', () => {
+                    console.log('Username field focused');
+                });
+
+                passwordInput.addEventListener('focus', () => {
+                    console.log('Password field focused');
+                });
+
+                // Focus on username field
+                setTimeout(() => {
+                    usernameInput.focus();
+                }, 100);
+            } else {
+                console.error('Input fields not found!');
+            }
+
+            // Ensure button is clickable
+            if (loginBtn) {
+                loginBtn.style.pointerEvents = 'auto';
+                loginBtn.addEventListener('click', (e) => {
+                    console.log('Login button clicked');
+                });
+            }
+
+            // Ensure checkbox is clickable
+            if (rememberMeCheckbox) {
+                rememberMeCheckbox.style.pointerEvents = 'auto';
+                rememberMeCheckbox.addEventListener('click', (e) => {
+                    console.log('Remember me checkbox clicked:', e.target.checked);
+                });
+            }
+
+            // Ensure password toggle is clickable
+            if (passwordToggle) {
+                passwordToggle.style.pointerEvents = 'auto';
+                passwordToggle.addEventListener('click', (e) => {
+                    console.log('Password toggle clicked');
+                    e.preventDefault();
+                    e.stopPropagation();
+                });
+            }
+
+            // Test mouse events
+            document.addEventListener('click', (e) => {
+                console.log('Document clicked at:', e.clientX, e.clientY, 'Target:', e.target.tagName, e.target.id || e.target.className);
+            });
+
+            new AdminAuth();
+        });
+    </script>
+</body>
+
+</html>

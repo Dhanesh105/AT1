@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Now - Andhra Treats</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#FF6B35">
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <img src="logohead.jpg" alt="Andhra Treats Logo" class="logo">
+      <h1>Andhra Treats</h1>
+    </div>
+    <nav class="navbar">
+      <a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a>
+      <a href="about.html" class="nav-link"><i class="fas fa-info-circle"></i> About & Contact</a>
+      <a href="products.html" class="nav-link"><i class="fas fa-shopping-bag"></i> Products</a>
+      <a href="feedback.html" class="nav-link"><i class="fas fa-comments"></i> Feedback</a>
+      <a href="order.html" class="nav-link order-btn active"><i class="fas fa-shopping-cart"></i> Order Now</a>
+    </nav>
+    <div class="mobile-menu-toggle">
+      <i class="fas fa-bars"></i>
+    </div>
+  </header>
+
+  <header id="dummyHeader"></header>
+
+  <!-- Order Page Content -->
+  <div class="order-page">
+    <!-- Hero Section -->
+    <section class="order-hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1 class="hero-title">Order Authentic Andhra Treats</h1>
+        <p class="hero-subtitle">Fresh, handmade delicacies delivered to your doorstep</p>
+        <div class="hero-features">
+          <div class="feature-item">
+            <i class="fas fa-truck"></i>
+            <span>Free Delivery</span>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-clock"></i>
+            <span>24hr Fresh</span>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-shield-alt"></i>
+            <span>Quality Assured</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Order Content -->
+    <div class="order-main">
+      <div class="container">
+        <div class="order-layout">
+          <!-- Products Section -->
+          <div class="products-section">
+            <div class="section-header">
+              <h2><i class="fas fa-utensils"></i> Our Delicious Products</h2>
+              <p>Choose from our authentic Andhra delicacies</p>
+            </div>
+
+            <div class="products-grid">
+              <!-- Product Card 1 -->
+              <div class="product-card" data-product="putharekulu" data-price="250" data-name="Sugar Putharekulu">
+                <div class="product-image">
+                  <img src="Sugar Putharekulu.png" alt="Sugar Putharekulu" loading="lazy">
+                  <div class="product-badge popular">Popular<span class="badge-icon">🔥</span></div>
+                  <div class="product-overlay">
+                    <button class="quick-view-btn">Quick View</button>
+                  </div>
+                </div>
+                <div class="product-info">
+                  <h3>Sugar Putharekulu</h3>
+                  <p>Traditional paper-thin sweet delicacy made with rice starch and jaggery</p>
+                  <div class="product-price">
+                    <span class="price">₹250</span>
+                    <span class="unit">/kg</span>
+                  </div>
+                  <div class="product-actions">
+                    <div class="quantity-selector">
+                      <button class="qty-btn minus" type="button">-</button>
+                      <input type="number" class="qty-input" value="1" min="1" max="10">
+                      <button class="qty-btn plus" type="button">+</button>
+                    </div>
+                    <button class="add-to-cart-btn">
+                      <i class="fas fa-cart-plus"></i>
+                      Add to Cart
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Product Card 2 -->
+              <div class="product-card" data-product="kaja" data-price="180" data-name="Madatha Kaja">
+                <div class="product-image">
+                  <img src="kaja.jpg" alt="Madatha Kaja" loading="lazy">
+                  <div class="product-overlay">
+                    <button class="quick-view-btn">Quick View</button>
+                  </div>
+                </div>
+                <div class="product-info">
+                  <h3>Madatha Kaja</h3>
+                  <p>Crispy layered sweet made with flour, ghee and sugar syrup</p>
+                  <div class="product-price">
+                    <span class="price">₹180</span>
+                    <span class="unit">/kg</span>
+                  </div>
+                  <div class="product-actions">
+                    <div class="quantity-selector">
+                      <button class="qty-btn minus" type="button">-</button>
+                      <input type="number" class="qty-input" value="1" min="1" max="10">
+                      <button class="qty-btn plus" type="button">+</button>
+                    </div>
+                    <button class="add-to-cart-btn">
+                      <i class="fas fa-cart-plus"></i>
+                      Add to Cart
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Product Card 3 -->
+              <div class="product-card" data-product="thandra" data-price="120" data-name="Mamadi Thandra">
+                <div class="product-image">
+                  <img src="Tandra.png" alt="Mamadi Thandra" loading="lazy">
+                  <div class="product-overlay">
+                    <button class="quick-view-btn">Quick View</button>
+                  </div>
+                </div>
+                <div class="product-info">
+                  <h3>Mamadi Thandra</h3>
+                  <p>Sweet and tangy fruit leather made from fresh mangoes</p>
+                  <div class="product-price">
+                    <span class="price">₹120</span>
+                    <span class="unit">/kg</span>
+                  </div>
+                  <div class="product-actions">
+                    <div class="quantity-selector">
+                      <button class="qty-btn minus" type="button">-</button>
+                      <input type="number" class="qty-input" value="1" min="1" max="10">
+                      <button class="qty-btn plus" type="button">+</button>
+                    </div>
+                    <button class="add-to-cart-btn">
+                      <i class="fas fa-cart-plus"></i>
+                      Add to Cart
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Product Card 4 -->
+              <div class="product-card" data-product="pickle" data-price="150" data-name="Andhra Mixed Pickle">
+                <div class="product-image">
+                  <img src="pickle.jpg" alt="Andhra Mixed Pickle" loading="lazy">
+                  <div class="product-badge spicy">Spicy<span class="badge-icon">🌶️</span></div>
+                  <div class="product-overlay">
+                    <button class="quick-view-btn">Quick View</button>
+                  </div>
+                </div>
+                <div class="product-info">
+                  <h3>Andhra Mixed Pickle</h3>
+                  <p>Spicy and flavorful traditional pickle with mixed vegetables</p>
+                  <div class="product-price">
+                    <span class="price">₹150</span>
+                    <span class="unit">/kg</span>
+                  </div>
+                  <div class="product-actions">
+                    <div class="quantity-selector">
+                      <button class="qty-btn minus" type="button">-</button>
+                      <input type="number" class="qty-input" value="1" min="1" max="10">
+                      <button class="qty-btn plus" type="button">+</button>
+                    </div>
+                    <button class="add-to-cart-btn">
+                      <i class="fas fa-cart-plus"></i>
+                      Add to Cart
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Product Card 5 -->
+              <div class="product-card" data-product="ghee-putharekulu" data-price="300" data-name="Ghee Putharekulu">
+                <div class="product-image">
+                  <img src="Sugar Putharekulu.png" alt="Ghee Putharekulu" loading="lazy">
+                  <div class="product-badge premium">Premium<span class="badge-icon">👑</span></div>
+                  <div class="product-overlay">
+                    <button class="quick-view-btn">Quick View</button>
+                  </div>
+                </div>
+                <div class="product-info">
+                  <h3>Ghee Putharekulu</h3>
+                  <p>Rich ghee-flavored version of traditional putharekulu</p>
+                  <div class="product-price">
+                    <span class="price">₹300</span>
+                    <span class="unit">/kg</span>
+                  </div>
+                  <div class="product-actions">
+                    <div class="quantity-selector">
+                      <button class="qty-btn minus" type="button">-</button>
+                      <input type="number" class="qty-input" value="1" min="1" max="10">
+                      <button class="qty-btn plus" type="button">+</button>
+                    </div>
+                    <button class="add-to-cart-btn">
+                      <i class="fas fa-cart-plus"></i>
+                      Add to Cart
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Product Card 6 -->
+              <div class="product-card" data-product="mango-pickle" data-price="180" data-name="Andhra Mango Pickle">
+                <div class="product-image">
+                  <img src="pickle.jpg" alt="Andhra Mango Pickle" loading="lazy">
+                  <div class="product-overlay">
+                    <button class="quick-view-btn">Quick View</button>
+                  </div>
+                </div>
+                <div class="product-info">
+                  <h3>Andhra Mango Pickle</h3>
+                  <p>Tangy and spicy mango pickle made with traditional spices</p>
+                  <div class="product-price">
+                    <span class="price">₹180</span>
+                    <span class="unit">/kg</span>
+                  </div>
+                  <div class="product-actions">
+                    <div class="quantity-selector">
+                      <button class="qty-btn minus" type="button">-</button>
+                      <input type="number" class="qty-input" value="1" min="1" max="10">
+                      <button class="qty-btn plus" type="button">+</button>
+                    </div>
+                    <button class="add-to-cart-btn">
+                      <i class="fas fa-cart-plus"></i>
+                      Add to Cart
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cart Sidebar -->
+          <div class="cart-sidebar">
+            <div class="cart-container">
+              <div class="cart-header">
+                <h3><i class="fas fa-shopping-cart"></i> Your Cart</h3>
+                <span class="cart-count" id="cartCount">0 items</span>
+              </div>
+
+              <div class="cart-items" id="cartItems">
+                <!-- Cart items will be populated here -->
+              </div>
+
+              <div class="empty-cart" id="emptyCart">
+                <i class="fas fa-shopping-cart"></i>
+                <h4>Your cart is empty</h4>
+                <p>Add some delicious treats to get started!</p>
+              </div>
+
+              <div class="cart-summary" id="cartSummary" style="display: none;">
+                <div class="summary-row">
+                  <span>Subtotal:</span>
+                  <span id="subtotal">₹0</span>
+                </div>
+                <div class="summary-row">
+                  <span>GST (5% Sweets, 12% Pickles):</span>
+                  <span id="gstAmount">₹0</span>
+                </div>
+                <div class="summary-row">
+                  <span>Delivery:</span>
+                  <span class="free">Free</span>
+                </div>
+                <div class="summary-divider"></div>
+                <div class="summary-row total">
+                  <span>Total (incl. GST):</span>
+                  <span id="total">₹0</span>
+                </div>
+                <button class="checkout-btn" id="checkoutBtn">
+                  <i class="fas fa-credit-card"></i>
+                  Proceed to Checkout
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkoutModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3><i class="fas fa-truck"></i> Delivery Details</h3>
+          <button class="modal-close" id="modalClose">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <form id="checkoutForm" class="checkout-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="customerName">Full Name *</label>
+                <input type="text" id="customerName" name="customerName" required>
+              </div>
+              <div class="form-group">
+                <label for="customerPhone">Phone Number *</label>
+                <input type="tel" id="customerPhone" name="customerPhone" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="customerEmail">Email Address</label>
+              <input type="email" id="customerEmail" name="customerEmail">
+            </div>
+            <div class="form-group">
+              <label for="deliveryAddress">Delivery Address *</label>
+              <textarea id="deliveryAddress" name="deliveryAddress" required
+                placeholder="House/Flat No, Street, Area, Landmark"></textarea>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="deliveryCity">City *</label>
+                <input type="text" id="deliveryCity" name="deliveryCity" required>
+              </div>
+              <div class="form-group">
+                <label for="deliveryPincode">Pincode *</label>
+                <input type="text" id="deliveryPincode" name="deliveryPincode" required pattern="[0-9]{6}"
+                  placeholder="6-digit pincode">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="deliveryTime">Preferred Delivery Time</label>
+              <select id="deliveryTime" name="deliveryTime">
+                <option value="morning">Morning (9 AM - 12 PM)</option>
+                <option value="afternoon">Afternoon (12 PM - 4 PM)</option>
+                <option value="evening">Evening (4 PM - 8 PM)</option>
+                <option value="anytime">Anytime</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="specialInstructions">Special Instructions</label>
+              <textarea id="specialInstructions" name="specialInstructions"
+                placeholder="Any special delivery instructions..."></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn btn-secondary" id="cancelOrder">Cancel</button>
+              <button type="submit" class="btn btn-primary" id="placeOrder">
+                <i class="fas fa-check"></i>
+                Place Order
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+      <div class="modal-content success">
+        <div class="modal-body">
+          <div class="success-icon">
+            <i class="fas fa-check-circle"></i>
+          </div>
+          <h3>Order Placed Successfully!</h3>
+          <p>Thank you for your order. We'll call you shortly to confirm delivery details.</p>
+          <div class="order-info">
+            <p><strong>Order ID:</strong> <span id="orderIdDisplay"></span></p>
+            <p><strong>Total Amount:</strong> <span id="orderTotalDisplay"></span></p>
+          </div>
+          <div class="modal-actions">
+            <button class="btn btn-primary" id="continueShoppingBtn">Continue Shopping</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Andhra Treats</h3>
+          <p>Bringing authentic Andhra flavors to your doorstep since 2020</p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About & Contact</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="feedback.html">Feedback</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>Contact Info</h4>
+          <div class="contact-info">
+            <p><i class="fas fa-envelope"></i> andhratreats@gmail.com</p>
+            <p><i class="fas fa-phone"></i> +91 94937 27039</p>
+            <p><i class="fas fa-map-marker-alt"></i> Andhra Pradesh, India</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2024 Andhra Treats. All rights reserved.</p>
+        <div class="admin-access">
+          <a href="admin-login.html" class="admin-link" title="Admin Login">
+            <i class="fas fa-user-shield"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="cloud-order-manager.js"></script>
+  <script src="enhanced-order.js"></script>
+
+  <!-- Enhanced Notification Styles -->
+
+</body>
+
+</html>

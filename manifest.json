@@ -1,0 +1,61 @@
+{
+  "name": "Andhra Treats - Authentic Andhra Sweets",
+  "short_name": "Andhra Treats",
+  "description": "Order authentic Andhra sweets and delicacies online. Fresh, handmade traditional treats delivered to your doorstep.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#FF9800",
+  "orientation": "portrait-primary",
+  "categories": ["food", "shopping", "lifestyle"],
+  "lang": "en",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "logohead.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "logohead.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "AndhraTreatsLOGO.jpg",
+      "sizes": "1280x720",
+      "type": "image/jpeg",
+      "form_factor": "wide"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Order Now",
+      "short_name": "Order",
+      "description": "Place a new order for Andhra treats",
+      "url": "/order.html",
+      "icons": [
+        {
+          "src": "logohead.jpg",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "View Products",
+      "short_name": "Products",
+      "description": "Browse our authentic Andhra sweets",
+      "url": "/products.html",
+      "icons": [
+        {
+          "src": "logohead.jpg",
+          "sizes": "96x96"
+        }
+      ]
+    }
+  ]
+}
